@@ -2,7 +2,7 @@ name: Generate Snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # 每天 00:00 UTC
+    - cron: "0 0 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -15,7 +15,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate snake
+      - name: Generate snake SVG
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: xtianyuandifang
@@ -28,5 +28,8 @@ jobs:
         with:
           target_branch: output
           build_dir: dist
+          force_orphan: true      # 每次推送重置为一个孤立单 commit，避免引用锁
+          keep_history: false     # 不保留历史
+          jekyll: false           # 跳过 jekyll 处理
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
