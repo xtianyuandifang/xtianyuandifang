@@ -1,4 +1,17 @@
 <h1 align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=3B82F6&center=true&vCenter=true&width=600&lines=Hello,+I'm+xtianyuandifang+%F0%9F%91%8B;Automation+%26+Workflow+Enthusiast;Always+learning,+always+building." alt="Typing SVG" />
+  </a>
+</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-Coding-3B82F6?style=for-the-badge&logo=visual-studio-code&logoColor=white" />
+  <img src="https://komarev.com/ghpvc/?username=xtianyuandifang&style=for-the-badge&color=3B82F6" />
+</p>
+<div align="center">
+  <i>“ Code is poetry. ”</i>
+</div><h1 align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=A18CD1&center=true&vCenter=true&width=600&lines=Hello,+I'm+xtianyuandifang+%F0%9F%91%8B;Automation+Enthusiast+%F0%9F%9A%80;Always+learning,+always+building." alt="Typing SVG" />
 </h1>
 
