@@ -1,65 +1,66 @@
-<h1 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=A18CD1&center=true&vCenter=true&width=600&lines=Hello,+I'm+xtianyuandifang+%F0%9F%91%8B;Automation+Enthusiast+%F0%9F%9A%80;Always+learning,+always+building." alt="Typing SVG" />
-</h1>
+<div align="center">
 
-<p align="center">
-  <i>“ 让复杂的流程变得极其简单，让重复的劳动全部自动化 ”</i>
+<h1>Hi there, I'm xtianyuandifang 👋</h1>
+
+<!-- 状态徽章，像高档名片一样 -->
+<p>
+  <img src="https://img.shields.io/badge/Status-Coding_%26_Building-8B5CF6?style=for-the-badge" alt="Status" />
+  <img src="https://img.shields.io/badge/Focus-Automation-38BDF8?style=for-the-badge" alt="Focus" />
+  <img src="https://img.shields.io/badge/Motto-Automate_Everything-FF69B4?style=for-the-badge" alt="Motto" />
 </p>
 
-<p align="center">
-  <a href="https://github.com/xtianyuandifang"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-  <a href="mailto:your-email@example.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-  <img src="https://komarev.com/ghpvc/?username=xtianyuandifang&style=for-the-badge&color=A18CD1" alt="Views">
+<!-- 社交徽章 -->
+<p>
+  <a href="https://github.com/xtianyuandifang"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="mailto:your-email@example.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <img src="https://komarev.com/ghpvc/?username=xtianyuandifang&style=for-the-badge&color=blueviolet" alt="Views" />
 </p>
+
+</div>
 
 <br/>
 
-### 👨‍💻 关于我
-
-- 🎓 热爱开源技术与自动化脚本的极客
-- 🌱 目前正在深入研究 **无服务器架构** 与 **GitHub Actions**
-- 💡 坚信代码能解决一切重复性劳动
-- 📫 随时欢迎交流技术与想法
+<!-- 个人简介表格化，高级留白 -->
+<table align="center" style="border: none;">
+  <tr>
+    <td align="right" width="120"><b>🔭 探索领域 :</b></td>
+    <td>无服务器架构 · 自动化工作流 · Python</td>
+  </tr>
+  <tr>
+    <td align="right"><b>🌱 正在折腾 :</b></td>
+    <td>GitHub Actions 高级编排与效率工具</td>
+  </tr>
+  <tr>
+    <td align="right"><b>⚡ 我的信条 :</b></td>
+    <td>能交给机器跑的，绝不浪费人力。</td>
+  </tr>
+</table>
 
 <br/>
 
-### 🛠️ 我的武器库
+<div align="center">
+  <h3>🛠️ 我的武器库</h3>
+</div>
 
-<p align="center">
-  <b>Languages</b><br/>
+<!-- 超大杯盾牌阵列，色彩拉满，极度整齐 -->
+<div align="center">
+  <b>Languages & Scripts</b><br/>
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white" />
   <img src="https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white" />
-  <img src="https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white" />
   <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" />
-</p>
-
-<p align="center">
-  <b>Tools & Environments</b><br/>
+  <br/><br/>
+  <b>Tools & Platforms</b><br/>
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" />
   <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white" />
-</p>
-
-<br/>
-
-### 📊 足迹与数据
-
-<div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=xtianyuandifang&show_icons=true&theme=radical&hide_border=true&bg_color=00000000&count_private=true&border_radius=12" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xtianyuandifang&layout=compact&theme=radical&hide_border=true&bg_color=00000000&langs_count=6&border_radius=12" />
+  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
 </div>
 
 <br/>
 
+<!-- 底部极简彩虹分割线 -->
 <div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=xtianyuandifang&theme=radical&hide_border=true&background=00000000&border_radius=12" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=xtianyuandifang&theme=radical&no-frame=true&no-bg=true&margin-w=10&column=7" />
+  <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="80%" />
 </div>
