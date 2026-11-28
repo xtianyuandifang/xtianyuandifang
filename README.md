@@ -1,89 +1,145 @@
 <div align="center">
 
-<!-- 顶部紫蓝渐变波浪 -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B5CF6,100:38BDF8&height=200&section=header&text=xtianyuandifang&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=35" width="100%" />
+# 🛰️ XP Automation
 
-<!-- 柔美打字机 -->
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=8B5CF6&center=true&vCenter=true&width=600&lines=Hi+there!+I'm+xtianyuandifang+%F0%9F%91%8B;Automation+%26+Workflow+Enthusiast;If+it+repeats%2C+automate+it!" alt="Typing SVG" />
-</a>
+**一组运行在 GitHub Actions 上的自动化脚本集合**
 
-<br/>
-
-<!-- 主页徽章 -->
-<img src="https://img.shields.io/badge/Status-Coding_%26_Building-8B5CF6?style=for-the-badge&logo=github&logoColor=white" />
-<img src="https://img.shields.io/badge/Focus-Automation-38BDF8?style=for-the-badge&logo=githubactions&logoColor=white" />
-<img src="https://komarev.com/ghpvc/?username=xtianyuandifang&style=for-the-badge&color=8B5CF6" />
+[![Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)](https://github.com/xtianyuandifang/xp/actions)
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![Keepalive](https://img.shields.io/badge/Keepalive-Weekly-8A2BE2?style=flat-square)](./.github/workflows/keepalive.yaml)
 
 </div>
 
-<br/>
+---
 
-<!-- 关于我（表格排版，高级干净） -->
+## ✨ 功能一览
+
+| 模块 | 说明 | 触发 | 状态 |
+|:---|:---|:---|:---:|
+| 🎮 **光遇自动任务** | 跑图 / 每日任务 / 献祭 / 无翼适配 | 每天 02:04 (UTC+8) | ![main](https://img.shields.io/badge/-main.yml-2ea44f?style=flat-square) |
+| 📖 **禁漫签到** | 每日自动签到，时区对齐 UTC+8 | 每天 01:00 (UTC+8) | ![jm](https://img.shields.io/badge/-jm--checkin.yml-ff69b4?style=flat-square) |
+| 🐕 **看门狗** | 检测定时任务是否漏跑，自动补触发 | 每 9 小时 | ![watch](https://img.shields.io/badge/-watchdog.yml-orange?style=flat-square) |
+| 💓 **仓库保活** | 每周自动提交，防止 workflow 被停用 | 每周日 08:00 (UTC+8) | ![keep](https://img.shields.io/badge/-keepalive.yaml-8a2be2?style=flat-square) |
+| 🧹 **历史清理** | 手动清理 Actions 运行记录，支持按状态筛选 | 手动 | ![clean](https://img.shields.io/badge/-cleanup--runs.yml-6e7781?style=flat-square) |
+
+---
+
+## 🚀 快速开始
+
+### 1. Fork 本仓库
+
+点右上角 **Fork**，在你自己的账号下创建副本。
+
+### 2. 配置 Secrets
+
+进入 **Settings → Secrets and variables → Actions → Secrets**，按需添加：
+
+| Secret | 用途 | 用于 |
+|:---|:---|:---|
+| `ACCOUNT_EMAIL` | 光遇平台登录邮箱 | `main.yml` / `watchdog.yml` |
+| `ACCOUNT_PASSWORD` | 光遇平台登录密码 | `main.yml` / `watchdog.yml` |
+| `JM_USERNAME` | 禁漫天堂用户名 | `jm-checkin.yml` |
+| `JM_PASSWORD` | 禁漫天堂密码 | `jm-checkin.yml` |
+| `MONITOR_TOKEN` | 看门狗 PAT（`actions:read` 权限） | `watchdog.yml` |
+
+### 3. 配置 Variables（可选）
+
+进入 **Settings → Secrets and variables → Actions → Variables**，按需添加：
+
+| Variable | 默认值 | 作用 |
+|:---|:---:|:---|
+| `CLEANUP_ON_SCHEDULE` | `false` | 定时触发清理（用于 `cleanup-runs.yml`） |
+
+### 4. 手动触发测试
+
+进入 **Actions**，选择对应 workflow，点 **Run workflow** 验证配置是否正确。
+
+---
+
+## 🧩 模块详解
+
+<details>
+<summary><b>🎮 光遇自动任务</b> <code>main.yml</code> + <code>run.py</code></summary>
+
+- 每日自动登录光遇平台，批量执行账号任务
+- **献祭日**按北京时间判定（每周三）
+- **无翼账号**自动跳过献祭
+- **封禁账号**自动识别并跳过（支持解封时间判断）
+- 失败账号自动记录，由看门狗重试
+- 验证码 OCR 自动识别，失败自动重试
+
+</details>
+
+<details>
+<summary><b>📖 禁漫签到</b> <code>jm-checkin.yml</code> + <code>checkin.py</code></summary>
+
+- 每日自动签到，时区统一 UTC+8
+- 服务端判定是否已签到，避免重复
+- 登录 / 签到失败自动重试 3 次
+
+</details>
+
+<details>
+<summary><b>🐕 看门狗</b> <code>watchdog.yml</code></summary>
+
+- 定时检查 `main.yml` / `jm-checkin.yml` 是否在最近 24 小时运行
+- 若漏跑，自动 `workflow_dispatch` 补触发
+- 同时负责重试 `failed_tasks.json` 中的失败账号
+
+</details>
+
+<details>
+<summary><b>💓 仓库保活</b> <code>keepalive.yaml</code></summary>
+
+- GitHub Actions 若 60 天无活动会自动停用
+- 每周自动更新 `keepalive.txt` 并提交，保持仓库活跃
+
+</details>
+
+<details>
+<summary><b>🧹 历史清理</b> <code>cleanup-runs.yml</code></summary>
+
+- **纯手动**触发，不参与定时
+- 三种清理模式：`每个 workflow 各自保留` / `只清理指定 workflow`
+- 按状态筛选：成功 / 失败 / 取消 / 跳过等
+- 支持 `retain_days=0` 全删（保留正在运行的）
+- 并发数、保留条数、删除天数均可自定义
+
+</details>
+
+---
+
+## 📁 目录结构
+
+```
+.
+├── .github/workflows/
+│   ├── jm-checkin.yml       📖 禁漫签到
+│   ├── main.yml             🎮 光遇自动任务
+│   ├── watchdog.yml         🐕 看门狗
+│   ├── keepalive.yaml       💓 仓库保活
+│   └── cleanup-runs.yml     🧹 历史清理（手动）
+├── checkin.py               📖 签到脚本
+├── run.py                   🎮 光遇脚本
+├── keepalive.txt            💓 保活时间戳（自动生成）
+└── README.md
+```
+
+---
+
+## ⚠️ 免责声明
+
+> 本项目仅供**个人学习与自动化技术研究**使用。
+>
+> 使用本脚本可能违反相关平台的服务条款，由此产生的一切后果（包括但不限于账号封禁、数据丢失）由使用者**自行承担**。
+>
+> 请勿将本项目用于任何商业用途。若你不同意上述条款，请立即停止使用。
+
+---
+
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=8B5CF6&center=true&vCenter=true&width=300&lines=%E2%9C%A6+%E5%85%B3%E4%BA%8E%E6%88%91+%E2%9C%A6" alt="Title" />
-</div>
 
-<table align="center" style="border: none;">
-  <tr>
-    <td align="right"><b>✦ 昵称 :</b></td>
-    <td>xtianyuandifang</td>
-  </tr>
-  <tr>
-    <td align="right"><b>✦ 身份 :</b></td>
-    <td>自动化脚本狂热爱好者 💻</td>
-  </tr>
-  <tr>
-    <td align="right"><b>✦ 在做什么 :</b></td>
-    <td>正在打造 <a href="https://github.com/xtianyuandifang/xp"><b>XP Automation</b></a> 全自动套件 🔭</td>
-  </tr>
-  <tr>
-    <td align="right"><b>✦ 信条 :</b></td>
-    <td>能交给机器跑的，绝不浪费人力 ⚡</td>
-  </tr>
-</table>
+**Made with ❤️ for automation**
 
-<br/>
-
-<!-- 技术栈（阵列） -->
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=38BDF8&center=true&vCenter=true&width=300&lines=%E2%9C%A6+%E6%8A%80%E6%9C%AF%E6%A0%88+%E2%9C%A6" alt="Title" />
-</div>
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=py,githubactions,bash,linux,git,docker,yaml,vscode,md&perline=9&theme=dark" />
-</div>
-
-<br/>
-
-<!-- 数据统计（透明底） -->
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=8B5CF6&center=true&vCenter=true&width=300&lines=%E2%9C%A6+%E6%95%B0%E6%8D%AE%E7%BB%9F%E8%AE%A1+%E2%9C%A6" alt="Title" />
-</div>
-
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=xtianyuandifang&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&count_private=true&border_radius=12" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xtianyuandifang&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000&langs_count=6&border_radius=12" />
-</div>
-
-<br/>
-
-<!-- 贪吃蛇（紫蓝配色版） -->
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=38BDF8&center=true&vCenter=true&width=300&lines=%E2%9C%A6+%E8%B4%A1%E7%8C%AE%E8%B4%AA%E5%90%83%E8%9B%87+%E2%9C%A6" alt="Title" />
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xtianyuandifang/xtianyuandifang/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/xtianyuandifang/xtianyuandifang/output/github-contribution-grid-snake.svg">
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/xtianyuandifang/xtianyuandifang/output/github-contribution-grid-snake.svg" width="80%">
-  </picture>
-</div>
-
-<br/>
-
-<!-- 底部波浪 -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B5CF6,100:38BDF8&height=120&section=footer" width="100%" />
 </div>
